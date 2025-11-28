@@ -1,0 +1,94 @@
+/* ==== GLOBAL STYLE ==== */
+body {
+    background: linear-gradient(135deg, #1a1a1a, #000);
+    color: #fff;
+    text-align: center;
+    font-family: "Poppins", Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+h1 {
+    margin-top: 25px;
+    font-size: 2.3rem;
+    letter-spacing: 2px;
+    text-shadow: 0 0 10px #000;
+}
+
+/* ==== CHESSBOARD CONTAINER ==== */
+#chessboard {
+    width: 520px;
+    height: 520px;
+    margin: 40px auto;
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    border: 8px solid #fff;
+    border-radius: 12px;
+    box-shadow: 
+        0 0 20px rgba(255, 255, 255, 0.15),
+        0 0 50px rgba(0, 0, 0, 0.8) inset;
+    overflow: hidden;
+    background: #111;
+    transition: transform 0.3s ease;
+}
+
+#chessboard:hover {
+    transform: scale(1.02);
+}
+
+/* ==== INDIVIDUAL SQUARES ==== */
+.square {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 44px;
+    cursor: pointer;
+
+    /* Smooth animations */
+    transition:
+        background 0.2s ease,
+        transform 0.15s ease;
+}
+
+/* LIGHT SQUARES */
+.white {
+    background: linear-gradient(145deg, #f4f4f4, #dcdcdc);
+}
+
+/* DARK SQUARES */
+.black {
+    background: linear-gradient(145deg, #646464, #454545);
+}
+
+/* Hover effect */
+.square:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 12px rgba(255, 255, 255, 0.4);
+}
+
+/* ==== PIECE STYLE ==== */
+.square {
+    color: #000;
+}
+
+.white .piece,
+.black .piece {
+    filter: drop-shadow(0 0 4px rgba(0, 0, 0, 0.6));
+}
+
+/* ==== SELECTED / MOVE HIGHLIGHT ==== */
+.highlight {
+    background: radial-gradient(circle, #fff200, #d4b300) !important;
+    box-shadow: 0 0 18px rgba(255, 242, 0, 0.9) inset !important;
+}
+
+/* ==== RESPONSIVE MODE ==== */
+@media (max-width: 600px) {
+    #chessboard {
+        width: 90vw;
+        height: 90vw;
+    }
+    .square {
+        font-size: 30px;
+    }
+}
